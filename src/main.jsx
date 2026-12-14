@@ -139,7 +139,7 @@ function BlessingForm({name,message,photos,removed,audioFile,audioTitle,onSave,o
   const field=useRef(null)
   useEffect(()=>{field.current?.focus()},[])
   const nextName=()=>draftName.trim().replace(/\s+/g,' ')
-  const nextMessage=()=>draftMessage.trim().replace(/\s+/g,' ')||'愿今夜的星光，落在你身旁。'
+  const nextMessage=()=>draftMessage.trim().replace(/\s+/g,' ')||'杨妮，愿这棵圣诞树为你点亮整个冬天。'
   const preview=(nextName()?nextName()+'，':'')+nextMessage()
   async function generate() {
     setBusy(true); setNotice(''); setLink(''); setCopied(false); setSharedAudio(false)
@@ -176,7 +176,7 @@ function BlessingForm({name,message,photos,removed,audioFile,audioTitle,onSave,o
   }
   async function shareLink() {
     if(!navigator.share)return copyLink()
-    try { await navigator.share({title:'我的圣诞树',text:preview,url:link}) } catch {}
+    try { await navigator.share({title:'献给杨妮的圣诞树',text:preview,url:link}) } catch {}
   }
   return <div className="blessing-form">
     <section className="panel-section">
@@ -240,10 +240,14 @@ function Help() {
 }
 
 function App() {
+  useEffect(()=>{
+    console.log('%c献给杨妮 💫', 'font-size: 20px; color: #ff69b4; font-weight: bold;')
+    console.log('愿你的每个冬天都温暖如春。')
+  },[])
   const [intro,setIntro]=useState(true)
   const [revealing,setRevealing]=useState(false)
   const [name,setName]=useState(()=>localRead(storageKeys.name,''))
-  const [message,setMessage]=useState(()=>localRead(storageKeys.message,'愿今夜的星光，落在你身旁。'))
+  const [message,setMessage]=useState(()=>localRead(storageKeys.message,'杨妮，愿这棵圣诞树为你点亮整个冬天。'))
   const [panel,setPanel]=useState(null)
   const [mode,setMode]=useState('tree')
   const [settings,setSettings]=useState(initialSettings)
@@ -311,7 +315,7 @@ function App() {
       if(cancelled)return
       setGift({
         name:data.name||'',
-        message:data.message||'愿今夜的星光，落在你身旁。',
+        message:data.message||'杨妮，愿这棵圣诞树为你点亮整个冬天。',
         removed:Array.isArray(data.removed)?data.removed:[],
         photos:(data.photos||[]).map((photo,index)=>({
           id:'gift-'+index,name:photo.name||'照片',url:photo.data,gift:true,
@@ -322,7 +326,7 @@ function App() {
         loadGiftAudio(id).then(blob=>{
           if(cancelled)return
           const url=URL.createObjectURL(blob)
-          sound.setSource(url,data.audioName||'好友分享的音乐')
+          sound.setSource(url,data.audioName||'杨妮的专属音乐')
         }).catch(()=>{})
       }
     }).catch(error=>{
@@ -378,7 +382,7 @@ function App() {
   }
   function saveBlessing(next) {
     const value=(next.name||'').trim().replace(/\s+/g,' ')
-    const wish=(next.message||'').trim().replace(/\s+/g,' ')||'愿今夜的星光，落在你身旁。'
+    const wish=(next.message||'').trim().replace(/\s+/g,' ')||'杨妮，愿这棵圣诞树为你点亮整个冬天。'
     setName(value)
     setMessage(wish)
     localWrite(storageKeys.name,value)

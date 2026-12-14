@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowDown, ArrowRight, ChevronRight, Snowflake, VolumeX } from 'lucide-react'
 import { random } from './random'
 
-export function Intro({ name, message='愿今夜的星光，落在你身旁。', blocked, onUnlock, onReveal, onFinish }) {
+export function Intro({ name, message='杨妮，愿这棵圣诞树为你点亮整个冬天。', blocked, onUnlock, onReveal, onFinish }) {
   const canvasRef=useRef(null)
   const [ready,setReady]=useState(false)
   const [closing,setClosing]=useState(false)

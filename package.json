@@ -2,6 +2,10 @@
   "name": "aurora-noel",
   "version": "1.0.0",
   "private": true,
+  "author": {
+    "name": "献给杨妮",
+    "note": "A special gift for Yang Ni"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",

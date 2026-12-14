@@ -1,3 +1,8 @@
+> 💫 **献给杨妮 / For Yang Ni**
+> *在这个冬天，愿你的每个夜晚都有星光相伴。*
+
+---
+
 # 极光圣诞树 · Aurora Noël
 
 ![预览](docs/preview.png)
@@ -83,3 +88,8 @@ KV 是最终一致的，新生成的分享链接可能需要最多约 60 秒才�
 - Cormorant Garamond 与 Noto Serif SC 按 SIL Open Font License 分发，许可文件位于 `public/fonts/`
 - 手势识别使用 [MediaPipe Hands](https://developers.google.com/mediapipe)（Apache-2.0）
 - 默认音乐为外链 Ikson《Christmas》；外链不可用时播放项目内生成的《Silent Night》八音盒编曲
+
+## 致谢与声明
+
+本项目基于开源项目 Aurora Noël 改造而成，在此感谢原作者的精彩创意。
+此版本是献给杨妮的个性化版本，保留 MIT License 开源协议。
